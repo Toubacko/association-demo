@@ -1,16 +1,15 @@
-<!doctype html>
-<html lang="en">
-<head>
+<!DOCTYPE html>
+<html lang="de"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Charme-Hotels Demo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Live demo by Toubacko: how a hotel association connects its members into bookable journeys.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap">
 <style>
-/* Layout: same Toubacko demo frame as hotel.toubacko.com (with a 1-2-3 demo series), around a fictional association site: map hero, member houses, routes, Local Hero teaser. */
+/* Layout: same Toubacko demo frame as hotel.toubacko.com (with a 1-2-3 demo series), around a fictional association site: map hero, member houses, routes, seminars, Local Hero teaser. */
 :root{
   --paper:#F2F5F3; --card:#FFFFFF; --ink:#16262B; --muted:#56676A; --line:#D3DCD8;
   --lake:#1E4B56; --lake-soft:#E1ECEA; --gold:#A97A2F; --gold-soft:#F3EADB;
@@ -33,6 +32,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0}
+html{scroll-padding-top:64px}
 img{max-width:100%}
 body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--tb-bar)}
@@ -155,6 +155,38 @@ section.block{padding-block:clamp(48px,7vw,84px)}
 .legs span{font-size:15px}
 .route .ex{font-size:12px;color:var(--muted)}
 
+/* seminars (always dark, same look as the seminar section on hotel.toubacko.com) */
+.asem{background:#16262B;color:#F2F5F3}
+.asem-banner{position:relative;min-height:380px;display:flex;align-items:flex-end;overflow:hidden}
+.asem-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.asem-fade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(22,38,43,.97) 0%,rgba(22,38,43,.6) 45%,rgba(22,38,43,.05) 80%)}
+.asem-banner .wrap{position:relative;padding-block:120px 30px;display:grid;gap:12px;width:100%}
+.asem .kicker{color:#D8AA5C}
+.asem h2{font-size:clamp(32px,4.4vw,50px);max-width:20ch}
+.asem-banner p{max-width:60ch;font-size:17px;color:#D7E0DD}
+.asem-body{padding-block:30px clamp(48px,7vw,88px);display:grid;gap:36px}
+.venues{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.venue{background:#1E3236;border:1px solid rgba(255,255,255,.12);padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.venue.live{border-color:#D8AA5C}
+.venue .where{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#9AADAD}
+.venue h3{font-size:22px}
+.venue p{color:#B4C3C2;font-size:14px}
+.venue .meta{font-size:13px;font-weight:600;color:#F2F5F3}
+.venue .vprice small{display:block;font-size:12px;color:#B4C3C2}
+.venue .vprice strong{font-family:var(--f-display);font-weight:400;font-size:22px;white-space:nowrap}
+.venue .soon{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9AADAD;border:1px dashed rgba(255,255,255,.25);padding:4px 8px;align-self:flex-start;margin-top:auto}
+.venue .go{margin-top:auto;align-self:flex-start;border:0;background:#D8AA5C;color:#16262B;padding:10px 14px;font-weight:600;font-size:13px;border-radius:2px}
+.semroute{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:center;border-top:1px solid rgba(255,255,255,.14);padding-top:30px}
+@media (max-width:820px){.semroute{grid-template-columns:1fr}}
+.semroute h3{font-size:28px;margin-top:8px}
+.semroute p{color:#B4C3C2;margin-top:8px}
+.semroute ol{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid rgba(255,255,255,.14)}
+.semroute li{display:grid;grid-template-columns:100px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.semroute li b{color:#D8AA5C;font-weight:600}
+.semroute li span{color:#D7E0DD}
+.semroute li em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9AADAD;margin-left:8px;white-space:nowrap}
+.semroute .rw{margin-top:12px;font-size:14px;font-weight:600;color:#D8AA5C}
+
 .hero-person{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;background:var(--gold-soft);border:1px solid var(--line);padding:24px}
 @media (max-width:560px){.hero-person{grid-template-columns:1fr}}
 .avatar{width:96px;height:96px;border-radius:50%;background:var(--lake);color:var(--paper);display:grid;place-items:center;font-family:var(--f-display);font-size:40px}
@@ -185,97 +217,125 @@ footer .tbf b{color:var(--tb-blue)}
 
 <header class="tb" aria-label="Toubacko demo controls">
   <div class="wrap">
-    <a class="tb-brand" href="https://toubacko.com" target="_blank" rel="noopener"><span class="tb-word">Tou<b>backo</b></span><span class="tb-pill" data-i18n="pill">Live demo</span></a>
+    <a class="tb-brand" href="https://toubacko.com" target="_blank" rel="noopener"><span class="tb-word">Tou<b>backo</b></span><span class="tb-pill" data-i18n="pill">Live-Demo</span></a>
     <nav class="steps" aria-label="Demo series">
       <a href="https://hotel.toubacko.com"><span>1</span><i data-i18n="st1" style="font-style:normal">Hotel</i></a>
-      <a href="#" aria-current="page"><span>2</span><i data-i18n="st2" style="font-style:normal">Association</i></a>
+      <a href="#" aria-current="page"><span>2</span><i data-i18n="st2" style="font-style:normal">Verband</i></a>
       <a href="https://toubacko.com/be-inspired/localHeroes.html" target="_blank" rel="noopener"><span>3</span><i data-i18n="st3" style="font-style:normal">Local Hero</i></a>
     </nav>
     <div class="tb-right">
-      <label class="chk"><input type="checkbox" id="notesToggle"><span data-i18n="explain">Explain</span></label>
-      <div class="langs" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="de">DE</button><button data-lang="fr">FR</button><button data-lang="pt">PT</button></div>
-      <a class="tb-cta" href="https://toubacko.com" target="_blank" rel="noopener" data-i18n="yours">Your association too? →</a>
+      <label class="chk"><input type="checkbox" id="notesToggle"><span data-i18n="explain">Erklären</span></label>
+      <div class="langs" role="group" aria-label="Language"><button data-lang="en" aria-pressed="false">EN</button><button data-lang="de" aria-pressed="true">DE</button><button data-lang="fr" aria-pressed="false">FR</button><button data-lang="pt" aria-pressed="false">PT</button></div>
+      <a class="tb-cta" href="https://toubacko.com" target="_blank" rel="noopener" data-i18n="yours">Auch für Ihren Verband? →</a>
     </div>
   </div>
 </header>
-<div class="welcome" id="welcome" hidden><div class="wrap"><span data-i18n="welcome">You just saw the Example Hotel. Here it is again, as one of four member houses, with the same packages.</span><button id="welcomeX" data-i18n="ok">Got it</button></div></div>
+<div class="welcome" id="welcome" hidden=""><div class="wrap"><span data-i18n="welcome">Sie kommen vom Example Hotel. Hier ist es wieder, als eines von vier Mitgliedshäusern, mit denselben Packages.</span><button id="welcomeX" data-i18n="ok">Verstanden</button></div></div>
 
 <nav class="a-nav">
   <div class="wrap">
     <a class="a-logo" href="#top" aria-label="Charme-Hotels Zentralschweiz">
-      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="var(--lake)"/><path d="M22 72 L48 36 L60 52 L70 40 L98 72 Z" fill="var(--paper)"/><path d="M24 84 Q33 79 42 84 T60 84 T78 84 T96 84" fill="none" stroke="var(--gold)" stroke-width="5" stroke-linecap="round"/><path d="M34 95 Q41 91 48 95 T62 95 T76 95 T86 95" fill="none" stroke="var(--gold)" stroke-width="5" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="var(--lake)"></circle><path d="M22 72 L48 36 L60 52 L70 40 L98 72 Z" fill="var(--paper)"></path><path d="M24 84 Q33 79 42 84 T60 84 T78 84 T96 84" fill="none" stroke="var(--gold)" stroke-width="5" stroke-linecap="round"></path><path d="M34 95 Q41 91 48 95 T62 95 T76 95 T86 95" fill="none" stroke="var(--gold)" stroke-width="5" stroke-linecap="round"></path></svg>
       <div><strong>Charme-Hotels</strong><span>Zentralschweiz · Demo</span></div>
     </a>
-    <div class="a-links"><a href="#houses" data-i18n="nav_houses">Our houses</a><a href="#perks" data-i18n="nav_perks">Perks</a><a href="#routes" data-i18n="nav_routes">Routes</a><a href="#hero" data-i18n="nav_tips">Local tips</a><a href="#join" data-i18n="nav_join">For hoteliers</a></div>
+    <div class="a-links"><a href="#houses" data-i18n="nav_houses">Unsere Häuser</a><a href="#perks" data-i18n="nav_perks">Perks</a><a href="#routes" data-i18n="nav_routes">Routen</a><a href="#seminars" data-i18n="nav_sem">Seminare</a><a href="#hero" data-i18n="nav_tips">Insider-Tipps</a><a href="#join" data-i18n="nav_join">Für Hoteliers</a></div>
   </div>
 </nav>
 
 <header class="hero" id="top">
   <div class="wrap">
     <div class="hero-text">
-      <div class="kicker" data-i18n="kicker">Lake Lucerne · Entlebuch · Bernese Oberland</div>
-      <h1 data-i18n="h1">Four houses. One journey from the lake to the Alps.</h1>
-      <p class="lead" data-i18n="lead">Independent hotels with character, run by their owners. Combine them into your own route, booked in one go.</p>
+      <div class="kicker" data-i18n="kicker">Vierwaldstättersee · Entlebuch · Berner Oberland</div>
+      <h1 data-i18n="h1">Vier Häuser. Eine Reise vom See in die Alpen.</h1>
+      <p class="lead" data-i18n="lead">Unabhängige Hotels mit Charakter, von ihren Besitzern geführt. Kombinieren Sie sie zu Ihrer eigenen Route, in einem Schritt gebucht.</p>
       <div class="actions">
-        <button class="btn-x" data-open="group"><span data-i18n="plan">Plan your route</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
-        <a class="btn-line" href="#houses" data-i18n="meet">Meet the houses</a>
+        <button class="btn-x" data-open="group"><span data-i18n="plan">Route planen</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></button>
+        <a class="btn-line" href="#houses" data-i18n="meet">Die Häuser kennenlernen</a>
       </div>
-      <div class="note" data-n="1" data-i18n="n1">The association offers a tool, not just a list of addresses: guests book a whole route across its member hotels.</div>
+      <div class="note" data-n="1" data-i18n="n1">Der Verband bietet ein Werkzeug statt nur einer Adressliste: Gäste buchen eine ganze Route über seine Mitgliedshotels.</div>
     </div>
     <figure class="route-pic">
       <img src="route.jpeg" alt="Route from a snowy alpine peak via a golf course to a historic town on the lake" width="1600" height="1195">
-      <span class="stop" style="left:24.4%;top:24.6%">Hotel Demohorn<small data-i18n="stop1">Alps · Hasliberg</small></span>
-      <span class="stop low" style="left:26%;top:80%">Drei Demokönige<small data-i18n="stop2">Golf &amp; biosphere · Entlebuch</small></span>
-      <span class="stop known" style="left:68.8%;top:64.4%">Example Hotel · Demoblick<small data-i18n="stop3">Lake · Vitznau &amp; Weggis</small></span>
+      <span class="stop" style="left:24.4%;top:24.6%">Hotel Demohorn<small data-i18n="stop1">Alpen · Hasliberg</small></span>
+      <span class="stop low" style="left:26%;top:80%">Drei Demokönige<small data-i18n="stop2">Golf &amp; Biosphäre · Entlebuch</small></span>
+      <span class="stop known" style="left:68.8%;top:64.4%">Example Hotel · Demoblick<small data-i18n="stop3">See · Vitznau &amp; Weggis</small></span>
     </figure>
   </div>
 </header>
 
 <dl class="facts wrap">
-  <div><dt data-i18n="f1">Member houses</dt><dd>4</dd></div>
-  <div><dt data-i18n="f2">Landscapes</dt><dd data-i18n="f2v">Lake · Biosphere · Alps</dd></div>
-  <div><dt data-i18n="f3">Bookings per route</dt><dd>1</dd></div>
-  <div><dt data-i18n="f4">Paid to</dt><dd data-i18n="f4v">each hotel directly</dd></div>
+  <div><dt data-i18n="f1">Mitgliedshäuser</dt><dd>4</dd></div>
+  <div><dt data-i18n="f2">Landschaften</dt><dd data-i18n="f2v">See · Biosphäre · Alpen</dd></div>
+  <div><dt data-i18n="f3">Buchungen pro Route</dt><dd>1</dd></div>
+  <div><dt data-i18n="f4">Bezahlt an</dt><dd data-i18n="f4v">jedes Hotel direkt</dd></div>
 </dl>
 
 <section class="block" id="houses">
   <div class="wrap">
     <div class="sec-head">
-      <div class="kicker" data-i18n="h_kicker">Our houses</div>
-      <h2 data-i18n="h_h2">Different places, the same idea of hospitality.</h2>
-      <p data-i18n="h_p">Each house sells its own packages. As members, they also offer them together.</p>
+      <div class="kicker" data-i18n="h_kicker">Unsere Häuser</div>
+      <h2 data-i18n="h_h2">Verschiedene Orte, dieselbe Idee von Gastfreundschaft.</h2>
+      <p data-i18n="h_p">Jedes Haus verkauft seine eigenen Packages. Als Mitglieder bieten sie sie auch gemeinsam an.</p>
     </div>
     <div class="houses" id="houseGrid"></div>
-    <div class="below"><div class="note" data-n="2" data-i18n="n2">The Example Hotel's packages are the same ones as on its own website (demo 1). Created once, sold on both levels.</div></div>
+    <div class="below"><div class="note" data-n="2" data-i18n="n2">Die Packages des Example Hotels sind dieselben wie auf seiner eigenen Website (Demo 1). Einmal erfasst, auf beiden Ebenen verkauft.</div></div>
   </div>
 </section>
 
 <section class="block perks-sec" id="perks">
   <div class="wrap">
     <div class="sec-head">
-      <div class="kicker" data-i18n="p_kicker">Rewarded for travelling on</div>
-      <h2 data-i18n="p_h2">The more of the journey you book with us, the more you get.</h2>
-      <p data-i18n="p_p">No discounts, no price war.</p>
+      <div class="kicker" data-i18n="p_kicker">Belohnt fürs Weiterreisen</div>
+      <h2 data-i18n="p_h2">Je mehr von der Reise Sie bei uns buchen, desto mehr bekommen Sie.</h2>
+      <p data-i18n="p_p">Keine Rabatte, keine Preisschlacht. Dafür Perks und Insider-Ideen, die Sie auf keinem Buchungsportal finden.</p>
     </div>
     <div class="ladder" id="ladder"></div>
-    <h3 class="insider-h" data-i18n="ins_h">Insider ideas</h3>
+    <h3 class="insider-h" data-i18n="ins_h">Insider-Ideen, freigeschaltet ab drei Häusern</h3>
     <div class="insider" id="insider"></div>
-    <div class="below"><div class="note" data-n="3" data-i18n="n7">Perks instead of discounts.</div></div>
+    <div class="below"><div class="note" data-n="3" data-i18n="n7">Perks statt Rabatte: Der Gast wird belohnt, wenn er die ganze Reise im Verbund bucht. Auf keinem Portal vergleichbar.</div></div>
   </div>
 </section>
 
 <section class="block routes" id="routes">
   <div class="wrap">
     <div class="sec-head">
-      <div class="kicker" data-i18n="r_kicker">Route ideas</div>
-      <h2 data-i18n="r_h2">Stay a few nights, move on, stay again.</h2>
-      <p data-i18n="r_p">Two suggestions to start with. In the booking window you put together your own.</p>
+      <div class="kicker" data-i18n="r_kicker">Routen-Ideen</div>
+      <h2 data-i18n="r_h2">Ein paar Nächte bleiben, weiterziehen, wieder bleiben.</h2>
+      <p data-i18n="r_p">Zwei Vorschläge für den Anfang. Im Buchungsfenster stellen Sie Ihre eigene Route zusammen.</p>
     </div>
     <div class="route-list" id="routeList"></div>
     <div class="below">
-      <button class="btn-x" data-open="group"><span data-i18n="plan">Plan your route</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
-      <div class="note" data-n="4" data-i18n="n3">Guests stay inside the association instead of booking competitors along the way.</div>
+      <button class="btn-x" data-open="group"><span data-i18n="plan">Route planen</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></button>
+      <div class="note" data-n="4" data-i18n="n3">Der Gast bleibt im Verband, statt unterwegs bei der Konkurrenz zu buchen.</div>
     </div>
+  </div>
+</section>
+
+<!-- ============ Seminars & meetings ============ -->
+<section class="asem" id="seminars">
+  <div class="asem-banner">
+    <img src="https://hotel.toubacko.com/seminar.jpg" alt="Meeting room with wooden beams and a view of Lake Lucerne" loading="lazy">
+    <div class="asem-fade" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="kicker" data-i18n="s_kicker">Seminare &amp; Tagungen</div>
+      <h2 data-i18n="s_h2">Ein Verband, mehrere Tagungsorte. Ein Ansprechpartner.</h2>
+      <p data-i18n="s_p">Am See, in der Biosphäre oder in den Alpen: Unsere Häuser bieten Seminar-Packages mit Raum, Pausen, Essen und Zimmern zu einem Preis. Und wer will, hängt einen Teamtag in einem anderen Haus an.</p>
+    </div>
+  </div>
+  <div class="wrap asem-body">
+    <div class="venues" id="venues"></div>
+    <div class="semroute">
+      <div>
+        <div class="kicker" data-i18n="sr_kicker">Seminar-Route</div>
+        <h3 data-i18n="sr_h3">Erst tagen, dann weiterziehen.</h3>
+        <p data-i18n="sr_p">Was nur ein Verband bieten kann: die Tagung im einen Haus, der Teamtag im anderen. Ein Ansprechpartner, eine Buchung, jede Leistung direkt ans Hotel bezahlt.</p>
+      </div>
+      <div>
+        <ol id="semLegs"></ol>
+        <div class="rw" data-i18n="sr_rw">★ Belohnt ab zwei Häusern: Willkommensgeschenk im Zimmer und Early Check-in</div>
+      </div>
+    </div>
+    <div class="note" data-n="8" data-i18n="n8">Dieselben Seminar-Packages wie auf der Hotel-Website (Demo 1). Neue Häuser schalten ihre Seminare im Backoffice auf, die Seite zeigt sie dann hier.</div>
   </div>
 </section>
 
@@ -284,57 +344,63 @@ footer .tbf b{color:var(--tb-blue)}
     <div class="hero-person">
       <div class="avatar" aria-hidden="true">L</div>
       <div>
-        <div class="kicker" data-i18n="lh_kicker">Local tips · Demo 3</div>
-        <h3 data-i18n="lh_h3">Luca, concierge at the Example Hotel</h3>
-        <p data-i18n="lh_p">Luca knows the region from twelve years at the reception desk. His favourite evenings are bookable packages too, and they appear here, on the hotel website and on his own page.</p>
-        <a class="btn-x" href="https://toubacko.com/be-inspired/localHeroes.html" target="_blank" rel="noopener"><span data-i18n="lh_btn">See Luca's tips</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <div class="kicker" data-i18n="lh_kicker">Insider-Tipps · Demo 3</div>
+        <h3 data-i18n="lh_h3">Luca, Concierge im Example Hotel</h3>
+        <p data-i18n="lh_p">Luca kennt die Region aus zwölf Jahren an der Rezeption. Seine Lieblingsabende sind ebenfalls buchbare Packages, und sie erscheinen hier, auf der Hotel-Website und auf seiner eigenen Seite.</p>
+        <a class="btn-x" href="https://toubacko.com/be-inspired/localHeroes.html" target="_blank" rel="noopener"><span data-i18n="lh_btn">Lucas Tipps ansehen</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a>
       </div>
     </div>
-    <div class="below"><div class="note" data-n="5" data-i18n="n4">Third level: a member's employee becomes a Local Hero. Same package, three places to sell it.</div></div>
+    <div class="below"><div class="note" data-n="5" data-i18n="n4">Dritte Ebene: Ein Mitarbeiter eines Mitglieds wird Local Hero. Dasselbe Package, drei Orte, um es zu verkaufen.</div></div>
   </div>
 </section>
 
 <section class="block" id="join" style="border-top:1px solid var(--line)">
   <div class="wrap">
     <div class="sec-head">
-      <div class="kicker" data-i18n="j_kicker">For hoteliers</div>
-      <h2 data-i18n="j_h2">Your house fits in? Become a member.</h2>
+      <div class="kicker" data-i18n="j_kicker">Für Hoteliers</div>
+      <h2 data-i18n="j_h2">Ihr Haus passt dazu? Werden Sie Mitglied.</h2>
     </div>
     <div class="join">
-      <div><h3 data-i18n="j1h">Your packages, your price</h3><p data-i18n="j1p">You create your experiences once. They appear on your website and in the association's routes.</p></div>
-      <div><h3 data-i18n="j2h">Paid directly</h3><p data-i18n="j2p">Every booking is paid straight to your hotel. No portal in between.</p></div>
-      <div><h3 data-i18n="j3h">Stronger together</h3><p data-i18n="j3p">Guests who come for one house discover the others. The association finances itself through the same tool.</p></div>
+      <div><h3 data-i18n="j1h">Ihre Packages, Ihr Preis</h3><p data-i18n="j1p">Sie erfassen Ihre Erlebnisse einmal. Sie erscheinen auf Ihrer Website und in den Routen des Verbands.</p></div>
+      <div><h3 data-i18n="j2h">Direkt bezahlt</h3><p data-i18n="j2p">Jede Buchung wird direkt an Ihr Hotel bezahlt. Kein Portal dazwischen.</p></div>
+      <div><h3 data-i18n="j3h">Gemeinsam stärker</h3><p data-i18n="j3p">Gäste, die wegen eines Hauses kommen, entdecken die anderen. Der Verband finanziert sich über dasselbe Werkzeug.</p></div>
     </div>
-    <div class="below"><div class="note" data-n="6" data-i18n="n5">Graded margins: the same package can be resold on every level, and each level keeps its share.</div></div>
+    <div class="below"><div class="note" data-n="6" data-i18n="n5">Abgestufte Margen: Dasselbe Package kann auf jeder Ebene weiterverkauft werden, und jede Ebene behält ihren Anteil.</div></div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <div>Charme-Hotels Zentralschweiz · <span data-i18n="fict">fictional association</span></div>
-    <div class="tbf"><span data-i18n="f_note">The association is fictional. Packages and booking form are real Toubacko software.</span> <b>toubacko.com</b> · partners@toubacko.com</div>
+    <div>Charme-Hotels Zentralschweiz · <span data-i18n="fict">fiktiver Verband</span></div>
+    <div class="tbf"><span data-i18n="f_note">Der Verband ist fiktiv. Packages und Buchungsformular sind echte Toubacko-Software.</span> <b>toubacko.com</b> · partners@toubacko.com</div>
   </div>
 </footer>
 
-<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+<div class="modal" id="modal" hidden="" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="modal-box">
     <div class="modal-head"><strong id="mTitle">Charme-Hotels Zentralschweiz</strong><button class="x" id="mClose" aria-label="Close">×</button></div>
     <iframe id="mFrame" title="Toubacko booking" loading="lazy"></iframe>
     <div class="modal-foot">
-      <span class="note" data-n="7" data-i18n="n6" style="max-width:none">Each hotel is paid directly via Stripe, also when the guest books a route across several houses.</span>
-      <a id="mLink" href="#" target="_blank" rel="noopener" data-i18n="newtab">Window empty? Open in a new tab</a>
+      <span class="note" data-n="7" data-i18n="n6" style="max-width:none">Jedes Hotel wird via Stripe direkt bezahlt, auch wenn der Gast eine Route über mehrere Häuser bucht.</span>
+      <a id="mLink" href="#" target="_blank" rel="noopener" data-i18n="newtab">Fenster leer? In neuem Tab öffnen</a>
     </div>
   </div>
 </div>
 
 <script>
-const URLS={group:"https://toubacko.com/be-inspired/index.html?company=16",hotel:"https://toubacko.com/be-inspired/index.html?company=212"};
+const URLS={group:"https://toubacko.com/be-inspired/index.html?company=16",hotel:"https://toubacko.com/be-inspired/index.html?company=212",seminar:"https://toubacko.com/be-inspired/index.html?company=16"};
 const HOUSES=[["Example Hotel","Vitznau",true],["Hotel Demoblick","Weggis"],["Drei Demokönige","Entlebuch"],["Hotel Demohorn","Hasliberg"]];
+/* Seminar venues: name, live (true = bookable now). Set a house to true once its seminar packages are live in the back office. */
+const VENUES=[["Example Hotel",true],["Hotel Demoblick",false],["Drei Demokönige",false],["Hotel Demohorn",false]];
+/* "from" price in CHF for the live venue */
+const SEM_FROM="440";
+/* Seminar route: is the team day in Entlebuch bookable yet? */
+const TEAMDAY_LIVE=false;
 const T={
 en:{pill:"Live demo",st1:"Hotel",st2:"Association",st3:"Local Hero",explain:"Explain",yours:"Your association too? →",ok:"Got it",
 welcome:"You just saw the Example Hotel. Here it is again, as one of four member houses, with the same packages.",
 intro:"Demo 2 of 3: the website of a hotel association. Its members sell together, and every package can be booked right here.",
-nav_houses:"Our houses",nav_routes:"Routes",nav_tips:"Local tips",nav_join:"For hoteliers",
+nav_houses:"Our houses",nav_perks:"Perks",nav_routes:"Routes",nav_sem:"Seminars",nav_tips:"Local tips",nav_join:"For hoteliers",
 kicker:"Lake Lucerne · Entlebuch · Bernese Oberland",h1:"Four houses. One journey from the lake to the Alps.",lead:"Independent hotels with character, run by their owners. Combine them into your own route, booked in one go.",
 plan:"Plan your route",meet:"Meet the houses",map_lake:"Lake Lucerne",stop1:"Alps · Hasliberg",stop2:"Golf & biosphere · Entlebuch",stop3:"Lake · Vitznau & Weggis",
 f1:"Member houses",f2:"Landscapes",f2v:"Lake · Biosphere · Alps",f3:"Bookings per route",f4:"Paid to",f4v:"each hotel directly",
@@ -349,6 +415,13 @@ tiers:[["1","One house",["The house's own perks: breakfast, a drink on the terra
 ins_h:"Insider ideas, unlocked from three houses",ins:["At the cheesemaker's in Entlebuch, when the cows come down from the alp","On the last boat of the day, next to the captain","Luca's jetty in Vitznau at sunset, with a glass from the region"],
 rw:"Rewarded: a drink at every bar + sauna, upgrade or late check-out",
 n7:"Perks instead of discounts: the guest is rewarded for booking the whole journey within the association. Nothing to compare on a portal.",
+s_kicker:"Seminars & meetings",s_h2:"One association, several meeting venues. One contact.",s_p:"By the lake, in the biosphere or in the Alps: our houses offer seminar packages with room, breaks, meals and accommodation at one price. And if you like, add a team day in another house.",
+vd:[["Vitznau · by the lake","Room ready when you arrive, sound system, coffee breaks with a lake view, steamboat as team break."],["Weggis · lakeside promenade","Meetings with a view and a garden down to the water. Active breaks on the lake."],["Entlebuch · biosphere","A retreat in the old inn: moorland, quiet and a golf course for the afternoon."],["Hasliberg · Alps","Meet high above the Haslital, with a stage in the basement for the evening."]],
+v_meta:"3 seminar packages · 11–44 people",v_from:"from, per person",v_btn:"Request a seminar",soon:"Bookable soon",semTitle:"Charme-Hotels · Seminars",
+sr_kicker:"Seminar route",sr_h3:"Meet first, then move on.",sr_p:"Something only an association can offer: the meeting in one house, the team day in another. One contact, one booking, every service paid directly to the hotel.",
+sr_legs:[["2 nights","Example Hotel, Vitznau: meeting with a lake view, steamboat break"],["1 night","Drei Demokönige, Entlebuch: team day on the moor, evening at the cheesemaker's"]],
+sr_rw:"★ Rewarded from two houses: welcome gift in your room and early check-in",
+n8:"The same seminar packages as on the hotel website (demo 1). New houses switch on their seminars in the back office, and the page shows them here.",
 lh_kicker:"Local tips · Demo 3",lh_h3:"Luca, concierge at the Example Hotel",lh_p:"Luca knows the region from twelve years at the reception desk. His favourite evenings are bookable packages too, and they appear here, on the hotel website and on his own page.",lh_btn:"See Luca's tips",
 j_kicker:"For hoteliers",j_h2:"Your house fits in? Become a member.",j1h:"Your packages, your price",j1p:"You create your experiences once. They appear on your website and in the association's routes.",j2h:"Paid directly",j2p:"Every booking is paid straight to your hotel. No portal in between.",j3h:"Stronger together",j3p:"Guests who come for one house discover the others. The association finances itself through the same tool.",
 fict:"fictional association",f_note:"The association is fictional. Packages and booking form are real Toubacko software.",newtab:"Window empty? Open in a new tab",
@@ -361,7 +434,7 @@ n6:"Each hotel is paid directly via Stripe, also when the guest books a route ac
 de:{pill:"Live-Demo",st1:"Hotel",st2:"Verband",st3:"Local Hero",explain:"Erklären",yours:"Auch für Ihren Verband? →",ok:"Verstanden",
 welcome:"Sie kommen vom Example Hotel. Hier ist es wieder, als eines von vier Mitgliedshäusern, mit denselben Packages.",
 intro:"Demo 2 von 3: die Website eines Hotelverbands. Die Mitglieder verkaufen gemeinsam, und jedes Package ist direkt hier buchbar.",
-nav_houses:"Unsere Häuser",nav_routes:"Routen",nav_tips:"Insider-Tipps",nav_join:"Für Hoteliers",
+nav_houses:"Unsere Häuser",nav_perks:"Perks",nav_routes:"Routen",nav_sem:"Seminare",nav_tips:"Insider-Tipps",nav_join:"Für Hoteliers",
 kicker:"Vierwaldstättersee · Entlebuch · Berner Oberland",h1:"Vier Häuser. Eine Reise vom See in die Alpen.",lead:"Unabhängige Hotels mit Charakter, von ihren Besitzern geführt. Kombinieren Sie sie zu Ihrer eigenen Route, in einem Schritt gebucht.",
 plan:"Route planen",meet:"Die Häuser kennenlernen",map_lake:"Vierwaldstättersee",stop1:"Alpen · Hasliberg",stop2:"Golf & Biosphäre · Entlebuch",stop3:"See · Vitznau & Weggis",
 f1:"Mitgliedshäuser",f2:"Landschaften",f2v:"See · Biosphäre · Alpen",f3:"Buchungen pro Route",f4:"Bezahlt an",f4v:"jedes Hotel direkt",
@@ -376,6 +449,13 @@ tiers:[["1","Ein Haus",["Die Perks des Hauses: Frühstück, Drink auf der Terras
 ins_h:"Insider-Ideen, freigeschaltet ab drei Häusern",ins:["Beim Käser im Entlebuch, wenn die Kühe von der Alp kommen","Auf dem letzten Schiff des Tages, neben dem Kapitän","Lucas Steg in Vitznau bei Sonnenuntergang, mit einem Glas aus der Region"],
 rw:"Belohnt: ein Drink an jeder Bar + Sauna, Upgrade oder Late Check-out",
 n7:"Perks statt Rabatte: Der Gast wird belohnt, wenn er die ganze Reise im Verbund bucht. Auf keinem Portal vergleichbar.",
+s_kicker:"Seminare & Tagungen",s_h2:"Ein Verband, mehrere Tagungsorte. Ein Ansprechpartner.",s_p:"Am See, in der Biosphäre oder in den Alpen: Unsere Häuser bieten Seminar-Packages mit Raum, Pausen, Essen und Zimmern zu einem Preis. Und wer will, hängt einen Teamtag in einem anderen Haus an.",
+vd:[["Vitznau · am See","Raum bei Ankunft bereit, Tonanlage, Kaffeepausen mit Seeblick, Dampfer als Team-Pause."],["Weggis · Seepromenade","Seminare mit Aussicht und Garten bis zum Wasser. Aktive Pausen am See."],["Entlebuch · Biosphäre","Klausur im alten Gasthof: Moor, Ruhe und ein Golfplatz für den Nachmittag."],["Hasliberg · Alpen","Tagen hoch über dem Haslital, mit Bühne im Keller für den Abend."]],
+v_meta:"3 Seminar-Packages · 11–44 Personen",v_from:"ab, pro Person",v_btn:"Seminar anfragen",soon:"Bald buchbar",semTitle:"Charme-Hotels · Seminare",
+sr_kicker:"Seminar-Route",sr_h3:"Erst tagen, dann weiterziehen.",sr_p:"Was nur ein Verband bieten kann: die Tagung im einen Haus, der Teamtag im anderen. Ein Ansprechpartner, eine Buchung, jede Leistung direkt ans Hotel bezahlt.",
+sr_legs:[["2 Nächte","Example Hotel, Vitznau: Tagung mit Seeblick, Dampfer-Pause"],["1 Nacht","Drei Demokönige, Entlebuch: Teamtag im Moor, Abend beim Käser"]],
+sr_rw:"★ Belohnt ab zwei Häusern: Willkommensgeschenk im Zimmer und Early Check-in",
+n8:"Dieselben Seminar-Packages wie auf der Hotel-Website (Demo 1). Neue Häuser schalten ihre Seminare im Backoffice auf, die Seite zeigt sie dann hier.",
 lh_kicker:"Insider-Tipps · Demo 3",lh_h3:"Luca, Concierge im Example Hotel",lh_p:"Luca kennt die Region aus zwölf Jahren an der Rezeption. Seine Lieblingsabende sind ebenfalls buchbare Packages, und sie erscheinen hier, auf der Hotel-Website und auf seiner eigenen Seite.",lh_btn:"Lucas Tipps ansehen",
 j_kicker:"Für Hoteliers",j_h2:"Ihr Haus passt dazu? Werden Sie Mitglied.",j1h:"Ihre Packages, Ihr Preis",j1p:"Sie erfassen Ihre Erlebnisse einmal. Sie erscheinen auf Ihrer Website und in den Routen des Verbands.",j2h:"Direkt bezahlt",j2p:"Jede Buchung wird direkt an Ihr Hotel bezahlt. Kein Portal dazwischen.",j3h:"Gemeinsam stärker",j3p:"Gäste, die wegen eines Hauses kommen, entdecken die anderen. Der Verband finanziert sich über dasselbe Werkzeug.",
 fict:"fiktiver Verband",f_note:"Der Verband ist fiktiv. Packages und Buchungsformular sind echte Toubacko-Software.",newtab:"Fenster leer? In neuem Tab öffnen",
@@ -388,7 +468,7 @@ n6:"Jedes Hotel wird via Stripe direkt bezahlt, auch wenn der Gast eine Route ü
 fr:{pill:"Démo en direct",st1:"Hôtel",st2:"Association",st3:"Local Hero",explain:"Expliquer",yours:"Pour votre association ? →",ok:"Compris",
 welcome:"Vous venez de voir l’Example Hotel. Le revoici, membre parmi quatre maisons, avec les mêmes forfaits.",
 intro:"Démo 2 sur 3 : le site d’une association hôtelière. Ses membres vendent ensemble, et chaque forfait se réserve ici même.",
-nav_houses:"Nos maisons",nav_routes:"Itinéraires",nav_tips:"Conseils locaux",nav_join:"Pour les hôteliers",
+nav_houses:"Nos maisons",nav_perks:"Avantages",nav_routes:"Itinéraires",nav_sem:"Séminaires",nav_tips:"Conseils locaux",nav_join:"Pour les hôteliers",
 kicker:"Lac des Quatre-Cantons · Entlebuch · Oberland bernois",h1:"Quatre maisons. Un voyage du lac aux Alpes.",lead:"Des hôtels indépendants avec du caractère, tenus par leurs propriétaires. Combinez-les en votre propre itinéraire, réservé en une fois.",
 plan:"Planifier l’itinéraire",meet:"Découvrir les maisons",map_lake:"Lac des Quatre-Cantons",stop1:"Alpes · Hasliberg",stop2:"Golf & biosphère · Entlebuch",stop3:"Lac · Vitznau & Weggis",
 f1:"Maisons membres",f2:"Paysages",f2v:"Lac · Biosphère · Alpes",f3:"Réservations par itinéraire",f4:"Payé à",f4v:"chaque hôtel directement",
@@ -403,6 +483,13 @@ tiers:[["1","Une maison",["Les avantages de la maison : petit-déjeuner, apérit
 ins_h:"Idées d’initiés, débloquées dès trois maisons",ins:["Chez le fromager d’Entlebuch, quand les vaches descendent de l’alpage","Sur le dernier bateau du jour, à côté du capitaine","Le ponton de Luca à Vitznau au coucher du soleil, un verre de la région à la main"],
 rw:"Récompense : un verre à chaque bar + sauna, surclassement ou départ tardif",
 n7:"Des avantages plutôt que des rabais : le client est récompensé s’il réserve tout le voyage dans l’association. Rien à comparer sur un portail.",
+s_kicker:"Séminaires & réunions",s_h2:"Une association, plusieurs lieux de séminaire. Un seul interlocuteur.",s_p:"Au bord du lac, dans la biosphère ou dans les Alpes : nos maisons proposent des forfaits séminaire avec salle, pauses, repas et chambres à un seul prix. Et si vous le souhaitez, ajoutez une journée d’équipe dans une autre maison.",
+vd:[["Vitznau · au bord du lac","Salle prête à votre arrivée, sonorisation, pauses-café face au lac, bateau à vapeur comme pause d’équipe."],["Weggis · promenade du lac","Séminaires avec vue et jardin jusqu’à l’eau. Pauses actives au bord du lac."],["Entlebuch · biosphère","Retraite dans l’ancienne auberge : tourbières, calme et un golf pour l’après-midi."],["Hasliberg · Alpes","Se réunir au-dessus du Haslital, avec une scène au sous-sol pour la soirée."]],
+v_meta:"3 forfaits séminaire · 11–44 personnes",v_from:"dès, par personne",v_btn:"Demander un séminaire",soon:"Bientôt réservable",semTitle:"Charme-Hotels · Séminaires",
+sr_kicker:"Itinéraire séminaire",sr_h3:"D’abord se réunir, puis repartir.",sr_p:"Ce que seule une association peut offrir : le séminaire dans une maison, la journée d’équipe dans une autre. Un interlocuteur, une réservation, chaque prestation payée directement à l’hôtel.",
+sr_legs:[["2 nuits","Example Hotel, Vitznau : séminaire face au lac, pause en bateau à vapeur"],["1 nuit","Drei Demokönige, Entlebuch : journée d’équipe dans les tourbières, soirée chez le fromager"]],
+sr_rw:"★ Récompense dès deux maisons : cadeau de bienvenue dans la chambre et arrivée anticipée",
+n8:"Les mêmes forfaits séminaire que sur le site de l’hôtel (démo 1). Les nouvelles maisons activent leurs séminaires dans le back-office, et la page les affiche ici.",
 lh_kicker:"Conseils locaux · Démo 3",lh_h3:"Luca, concierge à l’Example Hotel",lh_p:"Luca connaît la région après douze ans à la réception. Ses soirées préférées sont aussi des forfaits réservables : ici, sur le site de l’hôtel et sur sa propre page.",lh_btn:"Voir les conseils de Luca",
 j_kicker:"Pour les hôteliers",j_h2:"Votre maison s’y prête ? Devenez membre.",j1h:"Vos forfaits, votre prix",j1p:"Vous créez vos expériences une seule fois. Elles apparaissent sur votre site et dans les itinéraires de l’association.",j2h:"Payé directement",j2p:"Chaque réservation est payée directement à votre hôtel. Aucun portail entre les deux.",j3h:"Plus forts ensemble",j3p:"Les clients venus pour une maison découvrent les autres. L’association se finance par le même outil.",
 fict:"association fictive",f_note:"L’association est fictive. Les forfaits et le formulaire de réservation sont le vrai logiciel Toubacko.",newtab:"Fenêtre vide ? Ouvrir dans un nouvel onglet",
@@ -415,7 +502,7 @@ n6:"Chaque hôtel est payé directement via Stripe, même quand le client réser
 pt:{pill:"Demo ao vivo",st1:"Hotel",st2:"Associação",st3:"Local Hero",explain:"Explicar",yours:"Para a sua associação? →",ok:"Entendi",
 welcome:"Você acabou de ver o Example Hotel. Aqui está ele de novo, como uma das quatro casas associadas, com os mesmos pacotes.",
 intro:"Demo 2 de 3: o site de uma associação de hotéis. Os associados vendem juntos, e cada pacote pode ser reservado aqui mesmo.",
-nav_houses:"Nossas casas",nav_routes:"Roteiros",nav_tips:"Dicas locais",nav_join:"Para hoteleiros",
+nav_houses:"Nossas casas",nav_perks:"Mimos",nav_routes:"Roteiros",nav_sem:"Seminários",nav_tips:"Dicas locais",nav_join:"Para hoteleiros",
 kicker:"Lago dos Quatro Cantões · Entlebuch · Oberland Bernês",h1:"Quatro casas. Uma viagem do lago aos Alpes.",lead:"Hotéis independentes, com personalidade, administrados pelos donos. Combine-os no seu próprio roteiro, reservado de uma vez.",
 plan:"Planejar o roteiro",meet:"Conhecer as casas",map_lake:"Lago dos Quatro Cantões",stop1:"Alpes · Hasliberg",stop2:"Golfe & biosfera · Entlebuch",stop3:"Lago · Vitznau & Weggis",
 f1:"Casas associadas",f2:"Paisagens",f2v:"Lago · Biosfera · Alpes",f3:"Reservas por roteiro",f4:"Pago a",f4v:"cada hotel, direto",
@@ -430,6 +517,13 @@ tiers:[["1","Uma casa",["Os mimos da casa: café da manhã, drink no terraço, b
 ins_h:"Ideias de insider, liberadas a partir de três casas",ins:["Com o queijeiro de Entlebuch, quando as vacas descem dos Alpes","No último barco do dia, ao lado do capitão","O píer do Luca em Vitznau ao pôr do sol, com uma taça da região"],
 rw:"Recompensa: um drink em cada bar + sauna, upgrade ou late check-out",
 n7:"Mimos em vez de descontos: o hóspede é recompensado quando reserva a viagem inteira na associação. Nada para comparar em portal.",
+s_kicker:"Seminários & reuniões",s_h2:"Uma associação, vários locais para eventos. Um só contato.",s_p:"À beira do lago, na biosfera ou nos Alpes: nossas casas oferecem pacotes de seminário com sala, pausas, refeições e hospedagem em um só preço. E, se quiser, acrescente um dia de equipe em outra casa.",
+vd:[["Vitznau · à beira do lago","Sala pronta na chegada, sistema de som, coffee breaks com vista para o lago, barco a vapor como pausa em equipe."],["Weggis · orla do lago","Seminários com vista e jardim até a água. Pausas ativas no lago."],["Entlebuch · biosfera","Retiro na antiga pousada: charcos, silêncio e um campo de golfe para a tarde."],["Hasliberg · Alpes","Reuniões no alto do Haslital, com um palco no porão para a noite."]],
+v_meta:"3 pacotes de seminário · 11–44 pessoas",v_from:"a partir de, por pessoa",v_btn:"Solicitar seminário",soon:"Em breve",semTitle:"Charme-Hotels · Seminários",
+sr_kicker:"Roteiro de seminário",sr_h3:"Primeiro a reunião, depois a estrada.",sr_p:"O que só uma associação pode oferecer: a reunião numa casa, o dia de equipe em outra. Um contato, uma reserva, cada serviço pago direto ao hotel.",
+sr_legs:[["2 noites","Example Hotel, Vitznau: reunião com vista para o lago, pausa de barco a vapor"],["1 noite","Drei Demokönige, Entlebuch: dia de equipe nos charcos, noite com o queijeiro"]],
+sr_rw:"★ Recompensa a partir de duas casas: presente de boas-vindas no quarto e early check-in",
+n8:"Os mesmos pacotes de seminário do site do hotel (demo 1). Novas casas ativam os seus seminários no backoffice, e a página passa a mostrá-los aqui.",
 lh_kicker:"Dicas locais · Demo 3",lh_h3:"Luca, concierge do Example Hotel",lh_p:"Luca conhece a região depois de doze anos na recepção. As noites favoritas dele também são pacotes reserváveis, e aparecem aqui, no site do hotel e na página dele.",lh_btn:"Ver as dicas do Luca",
 j_kicker:"Para hoteleiros",j_h2:"A sua casa combina? Associe-se.",j1h:"Seus pacotes, seu preço",j1p:"Você cadastra suas experiências uma vez. Elas aparecem no seu site e nos roteiros da associação.",j2h:"Pagamento direto",j2p:"Cada reserva é paga direto ao seu hotel. Sem portal no meio.",j3h:"Mais fortes juntos",j3p:"O hóspede que vem por uma casa descobre as outras. A associação se financia pela mesma ferramenta.",
 fict:"associação fictícia",f_note:"A associação é fictícia. Os pacotes e o formulário de reserva são o software real da Toubacko.",newtab:"Janela vazia? Abrir em nova aba",
@@ -464,6 +558,10 @@ function render(){
       <ul>${tr[2].map((x,j)=>`<li${i>0&&j>0?' class="new"':''}>${x}</li>`).join("")}</ul></article>`).join("");
   const lock='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="9" width="12" height="8" rx="1.5"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg>';
   document.getElementById("insider").innerHTML=t.ins.map(x=>`<div>${lock}<span>${x}</span></div>`).join("");
+  document.getElementById("venues").innerHTML=VENUES.map((v,i)=>`
+    <article class="venue${v[1]?" live":""}"><div class="where">${t.vd[i][0]}</div><h3>${v[0]}</h3><p>${t.vd[i][1]}</p>
+      ${v[1]?`<div class="meta">${t.v_meta}</div><div class="vprice"><small>${t.v_from}</small><strong>CHF ${SEM_FROM}</strong></div><button class="go" data-open="seminar">${t.v_btn}</button>`:`<span class="soon">${t.soon}</span>`}</article>`).join("");
+  document.getElementById("semLegs").innerHTML=t.sr_legs.map((l,i)=>`<li><b>${l[0]}</b><span>${l[1]}${i===1&&!TEAMDAY_LIVE?`<em>${t.soon}</em>`:""}</span></li>`).join("");
 }
 function setLang(l){lang=T[l]?l:"en";store.set("ahd-lang",lang);render();}
 document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
@@ -472,14 +570,14 @@ document.getElementById("notesToggle").addEventListener("change",e=>document.bod
 /* welcome banner for visitors coming from demo 1 */
 const fromHotel=location.hash==="#from-hotel"||/hotel\.toubacko\.com/.test(document.referrer||"");
 const wel=document.getElementById("welcome");
-if(fromHotel){wel.hidden=false;document.querySelectorAll(".house.known").forEach(()=>{});}
+if(fromHotel){wel.hidden=false;}
 document.getElementById("welcomeX").addEventListener("click",()=>{wel.hidden=true;document.getElementById("houses").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});
 
 const modal=document.getElementById("modal"),frame=document.getElementById("mFrame");
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-open]"); if(!b) return;
   const kind=b.dataset.open, url=URLS[kind];
-  document.getElementById("mTitle").textContent=kind==="hotel"?"Example Hotel":"Charme-Hotels Zentralschweiz";
+  document.getElementById("mTitle").textContent=kind==="hotel"?"Example Hotel":(kind==="seminar"?T[lang].semTitle:"Charme-Hotels Zentralschweiz");
   document.getElementById("mLink").href=url;
   if(frame.src!==url) frame.src=url;
   modal.hidden=false; document.getElementById("mClose").focus();
@@ -492,5 +590,5 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal.hidden) clos
 const saved=store.get("ahd-lang"),nav=(navigator.language||"en").slice(0,2);
 setLang(saved||(T[nav]?nav:"en"));
 </script>
-</body>
-</html>
+
+</body></html>
